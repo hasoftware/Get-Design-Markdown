@@ -727,6 +727,38 @@ def build(options: argparse.Namespace) -> int:
         say("Bỏ qua bài tự kiểm tra (--skip-self-test).")
     else:
         run_self_test(exe, WORK_DIR / "self-test.json")
+    native_command = [
+        "dotnet",
+        "publish",
+        str(REPO_ROOT / "desktop" / "Native.csproj"),
+        "-c",
+        "Release",
+        "-r",
+        "win-x64",
+        "--no-self-contained",
+        f"-p:Version={version}",
+        "-p:DebugType=None",
+        "-o",
+        str(folder),
+    ]
+    try:
+        subprocess.run(native_command, check=True, timeout=600)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise BuildError("Không build được giao diện WPF. Cần .NET 10 SDK.") from error
+    native = folder / "Get-Design-Markdown-Native.exe"
+    if not native.is_file():
+        raise BuildError("Thiếu Get-Design-Markdown-Native.exe trong thư mục đóng gói.")
+    if not options.skip_self_test:
+        try:
+            subprocess.run(
+                [str(native), "--check-connection"],
+                check=True,
+                timeout=60,
+                env=self_test_environment(WORK_DIR),
+                cwd=folder,
+            )
+        except (OSError, subprocess.SubprocessError) as error:
+            raise BuildError("Giao diện WPF không kết nối được bộ phân tích đóng gói.") from error
     say(f"Thư mục exe: {folder} ({human_size(folder_size(folder))})")
     outputs = {"version": version, "app_dir": str(folder), "exe_path": str(exe)}
     if options.zip:

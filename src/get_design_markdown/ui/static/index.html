@@ -36,6 +36,7 @@
   <symbol id="i-doc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M6.5 15V9l2.5 3 2.5-3v6M15.5 9v5.5M13.3 12.8l2.2 2.2 2.2-2.2"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 4.6v3.9h-3.9"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m11-5v4a1 1 0 0 1-1 1h-4M8 12h8"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 </svg>
 
@@ -97,13 +98,13 @@
           <span>Phân tích trang mới</span>
         </button>
       </div>
-      <h2 class="sidebar-title" id="history-title">Đã phân tích</h2>
+      <h2 class="sidebar-title" id="history-title">Lịch sử phân tích</h2>
       <div class="history" id="history" aria-labelledby="history-title">
         <p class="history-loading" id="history-loading">Đang tải lịch sử…</p>
         <ul class="history-list" id="history-list" hidden></ul>
         <div class="history-empty" id="history-empty" hidden>
           <p>Chưa có trang nào.</p>
-          <p class="muted">Kết quả của mỗi lần phân tích sẽ nằm ở đây để bạn mở lại.</p>
+          <p class="muted">Phân tích một trang để xem lại kết quả tại đây.</p>
         </div>
       </div>
       <div class="sidebar-foot">
@@ -120,34 +121,41 @@
       <!-- Start: URL + options -->
       <section class="view view-start" id="view-start" aria-labelledby="start-title">
         <div class="start">
-          <p class="eyebrow">Tham khảo phong cách thiết kế</p>
-          <h1 class="page-title" id="start-title" tabindex="-1">Lấy phong cách thiết kế của một trang web</h1>
-          <p class="lead">Dán địa chỉ rồi bấm <strong>Phân tích</strong>. Công cụ đo màu sắc, kiểu chữ, khoảng cách và các thành phần của trang, rồi viết thành <strong>DESIGN.md</strong>: một tệp mô tả phong cách để trợ lý AI dựng giao diện tương tự.</p>
-
-          <section class="guide" id="guide" aria-labelledby="guide-title" tabindex="-1" hidden>
-            <div class="guide-head">
-              <h2 id="guide-title">Bắt đầu trong 3 bước</h2>
-              <button type="button" class="btn btn-ghost btn-sm" id="guide-close">Đã hiểu, ẩn hướng dẫn</button>
+          <div class="start-workbench">
+            <div class="start-intro">
+              <h1 class="page-title" id="start-title" tabindex="-1">Phân tích thiết kế từ một URL</h1>
+              <p class="lead">Đo màu sắc, kiểu chữ và thành phần của một trang web. Nhận <strong>DESIGN.md</strong> để tham khảo hoặc đưa cho trợ lý AI khi dựng giao diện.</p>
+              <form class="url-form" id="url-form" novalidate>
+                <label class="url-label" for="url-input">Địa chỉ trang web</label>
+                <div class="url-row">
+                  <div class="url-field">
+                    <svg class="icon url-icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>
+                    <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="stripe.com" aria-describedby="url-help url-error" maxlength="2048" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-lg" id="analyze-button">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scan"/></svg>
+                    <span id="analyze-label">Phân tích</span>
+                  </button>
+                </div>
+                <p class="help" id="url-help">Dùng tên miền hoặc liên kết đầy đủ của một trang công khai.</p>
+                <div class="field-error" id="url-error" role="alert" hidden></div>
+              </form>
             </div>
-            <ol class="guide-steps">
-              <li>
-                <h3>Dán địa chỉ trang web</h3>
-                <p>Ví dụ <span class="nowrap">stripe.com</span>. Chọn trang công khai, không cần đăng nhập.</p>
-              </li>
-              <li>
-                <h3>Bấm “Phân tích”</h3>
-                <p>Công cụ mở trang trong một trình duyệt chạy ngầm và đo phong cách. Thường mất 1 đến 3 phút.</p>
-              </li>
-              <li>
-                <h3>Xem và sao chép DESIGN.md cho AI</h3>
-                <p>Đưa tệp cho Claude Code, Cursor, v0… để dựng giao diện theo phong cách tương tự.</p>
-              </li>
-            </ol>
-            <p class="guide-note">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
-              <span>Công cụ chỉ để tham khảo và học hỏi phong cách; không sao chép logo hay tài sản có bản quyền.</span>
-            </p>
-          </section>
+            <figure class="specimen">
+              <div class="specimen-head">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>
+                <span>DESIGN.md</span>
+              </div>
+              <div class="specimen-body">
+                <pre><code><span class="specimen-key">colors:</span>
+  primary: <span class="specimen-chip" aria-hidden="true"></span>"#234DCE"
+<span class="specimen-key">typography:</span>
+  heading:
+    fontSize: 32px</code></pre>
+              </div>
+              <figcaption>Ví dụ về dữ liệu trong tệp kết quả</figcaption>
+            </figure>
+          </div>
 
           <div class="callout callout-warn" id="browser-banner" hidden>
             <svg class="icon callout-icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
@@ -165,19 +173,6 @@
             </div>
             <button type="button" class="btn btn-secondary btn-sm" id="busy-show">Xem tiến trình</button>
           </div>
-
-          <form class="url-form" id="url-form" novalidate>
-            <label class="url-label" for="url-input">Địa chỉ trang web</label>
-            <div class="url-row">
-              <div class="url-field">
-                <svg class="icon url-icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>
-                <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="ví dụ: stripe.com" aria-describedby="url-help url-error" maxlength="2048" required>
-              </div>
-              <button type="submit" class="btn btn-primary btn-lg" id="analyze-button">Phân tích</button>
-            </div>
-            <p class="help" id="url-help">Gõ tên miền như <span class="nowrap">stripe.com</span> hoặc dán cả liên kết của một trang cụ thể.</p>
-            <div class="field-error" id="url-error" role="alert" hidden></div>
-          </form>
 
           <section class="options" aria-labelledby="options-title" id="options">
             <div class="options-head">
@@ -321,6 +316,31 @@
               </div>
             </details>
           </section>
+
+          <section class="guide" id="guide" aria-labelledby="guide-title" tabindex="-1" hidden>
+            <div class="guide-head">
+              <h2 id="guide-title">Bắt đầu trong 3 bước</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="guide-close">Đã hiểu, ẩn hướng dẫn</button>
+            </div>
+            <ol class="guide-steps">
+              <li>
+                <h3>Dán địa chỉ trang web</h3>
+                <p>Ví dụ <span class="nowrap">stripe.com</span>. Chọn trang công khai, không cần đăng nhập.</p>
+              </li>
+              <li>
+                <h3>Bấm “Phân tích”</h3>
+                <p>Công cụ mở trang trong một trình duyệt chạy ngầm và đo phong cách. Thường mất 1 đến 3 phút.</p>
+              </li>
+              <li>
+                <h3>Xem và sao chép DESIGN.md cho AI</h3>
+                <p>Đưa tệp cho Claude Code, Cursor, v0… để dựng giao diện theo phong cách tương tự.</p>
+              </li>
+            </ol>
+            <p class="guide-note">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+              <span>Công cụ chỉ để tham khảo và học hỏi phong cách; không sao chép logo hay tài sản có bản quyền.</span>
+            </p>
+          </section>
         </div>
       </section>
 
@@ -329,7 +349,6 @@
         <div class="job">
           <div class="job-head">
             <div class="job-heading">
-              <p class="eyebrow">Tiến trình</p>
               <h1 class="page-title" id="job-title" tabindex="-1">Đang phân tích</h1>
               <p class="job-sub">
                 <span class="job-url" id="job-url"></span>
@@ -347,10 +366,10 @@
           <div class="ruler" id="job-ruler" data-state="running">
             <div class="ruler-track" aria-hidden="true"><div class="ruler-fill" id="ruler-fill"></div></div>
             <ol class="ruler-steps" id="job-steps" aria-label="Các bước">
-              <li data-step="1"><span class="ruler-name">Thu thập</span><span class="ruler-desc">Mở trang, chụp ảnh, đo style</span></li>
+              <li data-step="1"><span class="ruler-name">Thu thập</span><span class="ruler-desc">Mở trang, đo và chụp ảnh</span></li>
               <li data-step="2"><span class="ruler-name">Phân tích</span><span class="ruler-desc">Gom màu, chữ, khoảng cách</span></li>
               <li data-step="3"><span class="ruler-name">DESIGN.md</span><span class="ruler-desc">Viết bản mô tả phong cách</span></li>
-              <li data-step="4"><span class="ruler-name">Xuất file</span><span class="ruler-desc">Trang xem trước, tokens.json</span></li>
+              <li data-step="4"><span class="ruler-name">Xuất tệp</span><span class="ruler-desc">Trang xem trước và token</span></li>
             </ol>
           </div>
           <p class="job-progress" id="job-progress"></p>
@@ -380,7 +399,6 @@
           <header class="results-head">
             <div class="results-thumb" id="results-thumb" aria-hidden="true"></div>
             <div class="results-id">
-              <p class="eyebrow">Kết quả phân tích</p>
               <h1 class="page-title" id="results-title" tabindex="-1"></h1>
               <p class="results-url" id="results-url"></p>
               <p class="results-meta" id="results-meta"></p>

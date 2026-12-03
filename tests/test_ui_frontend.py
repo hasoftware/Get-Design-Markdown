@@ -1358,9 +1358,8 @@ def test_keyboard_only_flow(ui: OpenUi) -> None:
     page.keyboard.press("Enter")
     assert active_id(page) == "main"
     page.keyboard.press("Tab")
-    assert active_id(page) == "guide-close"
-    page.keyboard.press("Enter")
     assert active_id(page) == "url-input"
+    expect(page.locator("#guide")).to_be_visible()
     page.keyboard.type("keys.example")
     page.keyboard.press("Enter")
     session.wait_results()
@@ -1532,7 +1531,7 @@ def test_dark_theme_follows_the_system_and_the_toggle(ui: OpenUi) -> None:
     session = ui(color_scheme="dark").open()
     page = session.page
     background = "getComputedStyle(document.body).backgroundColor"
-    assert page.evaluate(background) == "rgb(10, 10, 10)"
+    assert page.evaluate(background) == "rgb(16, 24, 39)"
     page.click(f".history-item[data-site='{BETA_SITE}']")
     session.wait_results()
     page.click("#tab-design")
@@ -1540,15 +1539,15 @@ def test_dark_theme_follows_the_system_and_the_toggle(ui: OpenUi) -> None:
     assert "color-scheme: dark" in (frame.get_attribute("srcdoc") or "")
 
     page.locator(".theme-option", has=page.locator("input[value='light']")).click()
-    assert page.evaluate(background) == "rgb(255, 255, 255)"
+    assert page.evaluate(background) == "rgb(237, 241, 246)"
     assert "color-scheme: light" in (frame.get_attribute("srcdoc") or "")
     assert "gdm.theme=light" in page.evaluate("document.cookie")
     page.reload()
     session.wait_ready()
-    assert page.evaluate(background) == "rgb(255, 255, 255)"
+    assert page.evaluate(background) == "rgb(237, 241, 246)"
     assert page.is_checked("input[name='theme'][value='light']")
     page.locator(".theme-option", has=page.locator("input[value='auto']")).click()
-    assert page.evaluate(background) == "rgb(10, 10, 10)"
+    assert page.evaluate(background) == "rgb(16, 24, 39)"
     assert page.evaluate("localStorage.getItem('gdm.theme')") is None
     assert "gdm.theme" not in page.evaluate("document.cookie")
 
@@ -1625,8 +1624,9 @@ def test_topbar_fits_narrow_windows(ui: OpenUi, width: int) -> None:
         assert _no_horizontal_scroll(page)
 
 
-def test_narrow_window_uses_a_history_drawer(ui: OpenUi) -> None:
-    session = ui(width=800, height=700).open()
+@pytest.mark.parametrize("width", [320, 800])
+def test_narrow_window_uses_a_history_drawer(ui: OpenUi, width: int) -> None:
+    session = ui(width=width, height=700).open()
     page = session.page
     assert _no_horizontal_scroll(page)
     toggle = page.locator("#history-toggle")

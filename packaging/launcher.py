@@ -224,4 +224,9 @@ def run(argv: Sequence[str] | None = None, *, load: Callable[[], MainFunction] =
 
 
 if __name__ == "__main__":
-    run()
+    if sys.argv[1:] == ["--native-worker"]:
+        from get_design_markdown.ui.native_worker import main as serve_native
+
+        serve_native()
+    else:
+        run()

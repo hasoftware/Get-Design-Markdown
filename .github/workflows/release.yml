@@ -40,6 +40,9 @@ jobs:
             exit 1
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
       - name: Install dependencies (locked, gui + build)
         run: uv sync --locked --extra gui --group build
       # No Playwright Chromium on purpose: like on a user's PC, the exe must find the
@@ -145,4 +148,7 @@ jobs:
             echo "::error::Thiếu bản exe $exe_zip."
             exit 1
           fi
-          gh release create "$GITHUB_REF_NAME" dist/* "$exe_zip" --title "$GITHUB_REF_NAME" --generate-notes $PRERELEASE
+          notes_path="packaging/release-notes-${VERSION}.md"
+          notes=(--generate-notes)
+          if [[ -f "$notes_path" ]]; then notes=(--notes-file "$notes_path"); fi
+          gh release create "$GITHUB_REF_NAME" dist/* "$exe_zip" --title "$GITHUB_REF_NAME" "${notes[@]}" $PRERELEASE

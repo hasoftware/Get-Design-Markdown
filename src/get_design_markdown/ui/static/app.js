@@ -38,6 +38,7 @@ class App {
     this.urlErrorTimer = 0;
     this.urlInput = byId("url-input");
     this.analyzeButton = byId("analyze-button");
+    this.analyzeLabel = byId("analyze-label");
     this.browsers = new BrowserService();
     this.settings = new SettingsForm({ onChange: (response, info) => this.onSettings(response, info) });
     this.history = new HistoryList({ onOpen: (site) => this.openResults(site, { focus: true }) });
@@ -245,7 +246,7 @@ class App {
   setAnalyzeBusy(busy) {
     this.analyzeButton.disabled = busy;
     this.analyzeButton.setAttribute("aria-busy", busy ? "true" : "false");
-    this.analyzeButton.textContent = busy ? "Đang bắt đầu…" : "Phân tích";
+    this.analyzeLabel.textContent = busy ? "Đang bắt đầu…" : "Phân tích";
   }
 
   onJobChange() {

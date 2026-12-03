@@ -12,7 +12,7 @@ Có ba cách dùng, cả ba chạy chung một bộ phân tích:
 
 | Cách dùng | Phù hợp với | Cần chuẩn bị |
 |---|---|---|
-| **Bản exe cho Windows**: tải về, giải nén, bấm đúp | Designer, người không rành kỹ thuật | Windows 10/11 64-bit, không cần cài gì thêm |
+| **Bản exe cho Windows**: tải về, giải nén, bấm đúp | Designer, người không rành kỹ thuật | Windows x64; bản native dùng .NET Desktop Runtime 10 x64 |
 | **Giao diện đồ họa** `gdm ui`: điền URL, bấm nút, xem kết quả | Ai thích bấm nút hơn gõ lệnh | Python ≥ 3.11 và mã nguồn hoặc file wheel |
 | **Dòng lệnh** `gdm get <url>` | Lập trình viên, script, CI | Python ≥ 3.11 và mã nguồn hoặc file wheel |
 
@@ -58,12 +58,12 @@ gdm get https://stripe.com --open
 1. Vào trang [Releases](https://github.com/hasoftware/Get-Design-Markdown/releases), tải file
    `Get-Design-Markdown-<phiên-bản>-windows-x64.zip` của bản mới nhất.
 2. Chuột phải file zip → **Extract All…** (**Giải nén tất cả…**).
-3. Mở thư mục vừa giải nén, bấm đúp **`Get-Design-Markdown.exe`**. Nếu Windows hiện "Windows
+3. Mở thư mục vừa giải nén, bấm đúp **`Get-Design-Markdown-Native.exe`** (icon xanh). Nếu máy chưa có .NET Desktop Runtime 10 x64, cài từ [Microsoft](https://dotnet.microsoft.com/download/dotnet/10.0) hoặc dùng **`Get-Design-Markdown.exe`** để mở giao diện web. Nếu Windows hiện "Windows
    protected your PC", bấm **More info** → **Run anyway** (xem
    [Tải bản exe cho Windows](#tải-bản-exe-cho-windows)).
 4. Dán địa chỉ trang web cần học hỏi (ví dụ `stripe.com`) rồi bấm **Phân tích**. Thường mất
    khoảng một đến vài phút.
-5. Xem kết quả theo từng tab: **Xem trước** (bảng màu, kiểu chữ, nút, thẻ…), **DESIGN.md** (sao
+5. Trong bản native, đọc và sao chép DESIGN.md; mở **Tệp và công cụ** để xem ảnh, bản xem trước hoặc thư mục. Trong giao diện web, xem kết quả theo từng tab: **Xem trước** (bảng màu, kiểu chữ, nút, thẻ…), **DESIGN.md** (sao
    chép hoặc tải về), **Dùng với AI** (cách đưa cho Claude, Cursor, v0…), **Ảnh chụp**, **Tệp**.
 
 Không cần cài Python, không cần API key. Công cụ chỉ mở trang web bạn chọn và lưu kết quả trên
@@ -147,7 +147,7 @@ vào bản phát hành sau khi bài tự kiểm tra của exe đạt.
    dụ `Documents\Apps`. Đừng chạy exe ngay bên trong file zip: chương trình cần cả thư mục
    `_internal` nằm cạnh nó. Chọn chỗ có đường dẫn ngắn: đường dẫn quá dài (khoảng 200 ký tự trở
    lên) khiến Windows không nạp được thư viện và chương trình báo không khởi động được.
-3. Mở thư mục `Get-Design-Markdown` vừa giải nén và bấm đúp **`Get-Design-Markdown.exe`**. Giao
+3. Mở thư mục `Get-Design-Markdown` vừa giải nén và bấm đúp **`Get-Design-Markdown-Native.exe`**. Giao
    diện mở trong một cửa sổ riêng; đóng cửa sổ là thoát chương trình.
 
 ### Windows báo "Windows protected your PC"
@@ -173,13 +173,14 @@ mã độc (false positive). Khi gặp cảnh báo:
 
 ### Lần chạy đầu tiên
 
-- **Cửa sổ giao diện** dùng Microsoft Edge WebView2, có sẵn trên Windows 10/11 được cập nhật. Nếu
+- **Cửa sổ native (icon xanh)** dùng WPF trên .NET Desktop Runtime 10 x64, không cần WebView2, mã nguồn hay Python. Giữ toàn bộ file đã giải nén cạnh nhau.
+- **Cửa sổ web thay thế** (`Get-Design-Markdown.exe`) dùng Microsoft Edge WebView2, có sẵn trên Windows 10/11 được cập nhật. Nếu
   máy thiếu WebView2, chương trình tự mở giao diện trong trình duyệt mặc định.
 - **Trình duyệt để mở trang cần phân tích**: chương trình tự dùng Microsoft Edge (có sẵn trên
-  Windows) hoặc Google Chrome, chạy ẩn. Nếu máy không có cả hai, giao diện báo "Chưa có trình
+  Windows) hoặc Google Chrome, chạy ẩn. Nếu máy không có cả hai, giao diện web báo "Chưa có trình
   duyệt để mở trang" kèm nút **Tải Chromium** (một lần: tải về khoảng 125 MB, chiếm khoảng 300 MB
   trên ổ đĩa). Xem [Trình duyệt](#trình-duyệt).
-- **Kết quả** được lưu ở `Documents\Get-Design-Markdown\<tên-miền>\`. Đổi thư mục này trong
+- **Kết quả** được lưu ở `Documents\Get-Design-Markdown\<tên-miền>\`. Đổi thư mục này trong giao diện web:
   **Tùy chọn nâng cao** → **Thư mục lưu kết quả**; nút **Mở thư mục** ở tab **Tệp** mở thẳng thư
   mục kết quả trong File Explorer.
 
@@ -196,7 +197,8 @@ Thường chỉ cần bấm đúp. Khi cần, có thể chạy exe kèm tùy ch�
 
 | Lệnh | Ý nghĩa |
 |---|---|
-| `Get-Design-Markdown.exe` | Mở giao diện trong cửa sổ riêng (thiếu WebView2 thì mở tab trình duyệt). |
+| `Get-Design-Markdown-Native.exe` | Mở giao diện Windows native với thư viện tìm kiếm và trình đọc DESIGN.md. |
+| `Get-Design-Markdown.exe` | Mở giao diện web trong cửa sổ riêng (thiếu WebView2 thì mở tab trình duyệt). |
 | `Get-Design-Markdown.exe --browser-tab` | Mở giao diện trong trình duyệt mặc định thay vì cửa sổ riêng. |
 | `Get-Design-Markdown.exe --port 8765` | Dùng cổng cố định cho máy chủ cục bộ (mặc định chọn một cổng trống). |
 | `Get-Design-Markdown.exe --self-test` | Tự kiểm tra rồi thoát, không mở cửa sổ nào; ghi báo cáo `self-test.json` vào thư mục nhật ký (đổi nơi ghi bằng `--self-test-report <đường-dẫn>`). |
@@ -910,6 +912,11 @@ người duy trì áp dụng riêng, sinh lại fixture nếu cần
 Mọi dependency mới phải có giấy phép tương thích GPLv3 (MIT, BSD, Apache-2.0, LGPL…).
 
 ## Thay đổi
+
+### 0.3.0
+
+- Thêm ứng dụng Windows native (WPF) với icon tập thẻ xanh dương, thư viện tìm kiếm, trình đọc DESIGN.md và phím tắt. Bản Windows đóng gói bộ phân tích Python, chạy ngoài thư mục mã nguồn.
+- Làm mới giao diện web ở cả chế độ sáng và tối. CLI và định dạng tệp đầu ra giữ nguyên.
 
 ### 0.2.0
 
