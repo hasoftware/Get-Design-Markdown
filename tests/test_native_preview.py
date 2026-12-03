@@ -61,6 +61,19 @@ def test_native_service_owns_a_private_session(tmp_path: Path) -> None:
                 client.headers["X-GDM-Token"] = url.fragment.removeprefix("token=")
                 assert client.get("/api/health").json()["ok"] is True
                 assert client.get("/api/history").json()["entries"] == []
+                # The native host appends no session header to iframe requests.
+                site = tmp_path / "output" / "preview.example"
+                site.mkdir(parents=True, exist_ok=True)
+                (site / "DESIGN.md").write_text("# Design", encoding="utf-8")
+                assert client.get("/api/results/preview.example").json()["preview_url"] is None
+                (site / "preview.html").write_text("<h1>Preview</h1>", encoding="utf-8")
+                path = client.get("/api/results/preview.example").json()["preview_url"]
+                assert path == "/files/preview.example/preview.html"
+                del client.headers["X-GDM-Token"]
+                page = client.get(path)
+                assert page.status_code == 200 and page.text == "<h1>Preview</h1>"
+                assert "sandbox allow-scripts;" in page.headers["content-security-policy"]
+                assert "allow-same-origin" not in page.headers["content-security-policy"]
             worker.stdin.close()
             assert worker.wait(timeout=15) == 0
         finally:

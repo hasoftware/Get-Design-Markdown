@@ -1,6 +1,6 @@
 # Giao diện Windows native
 
-Bản thử dùng WPF trên .NET 10 để dựng cửa sổ và hiển thị tài liệu bằng `FlowDocument`. Không chạy trình duyệt hoặc WebView để vẽ giao diện. Playwright vẫn mở trang nguồn để đo thiết kế; lệnh **Mở bản xem trước** chủ động mở HTML trong trình duyệt mặc định.
+Cửa sổ và trình đọc `DESIGN.md` dùng WPF trên .NET 10. Từ v0.4.0, chỉ vùng **Xem trước** dùng Edge WebView2 để hiển thị `preview.html` ngay cạnh thư viện. Chuyển lại **Tài liệu** để đọc tiếp đúng vị trí cũ. Khi thiếu WebView2 Runtime, vẫn đọc được Markdown và có thể chọn **Mở trong trình duyệt**. Khi không có tệp HTML, vùng xem trước sẽ báo rõ.
 
 ## Mở trên máy phát triển
 
@@ -20,7 +20,7 @@ dotnet publish desktop/Native.csproj -c Release --no-self-contained -o dist/nati
 
 - Dán URL, nhấn **Enter**. Tùy chọn ngôn ngữ, trang con và thu thêm bản tối chỉ áp dụng cho lượt chạy này. Các giá trị khác theo cài đặt sẵn của bộ phân tích Python.
 - Đọc tiến trình ngay dưới URL, mở chi tiết hoặc hủy. Khi thành công, tài liệu tự mở.
-- Đọc `DESIGN.md`, mở **Mục lục**, hoặc sao chép cả văn bản gốc (gồm YAML) bằng **Ctrl+Shift+C**. **Tệp và công cụ** có bản xem trước, ảnh chụp, thư mục kết quả và văn bản Markdown gốc. **Alt+←** quay lại; **Ctrl+L** đưa con trỏ về ô URL.
+- Trong **Tài liệu**, mở **Mục lục** hoặc sao chép cả văn bản gốc (gồm YAML) bằng **Ctrl+Shift+C**. Chọn **Xem trước** để thử mẫu màu, chữ và thành phần trong HTML. **Tệp và công cụ** vẫn có lệnh mở HTML ngoài ứng dụng, ảnh chụp, thư mục kết quả và Markdown gốc. **Alt+←** quay lại; **Ctrl+L** đưa con trỏ về ô URL.
 - Thanh bên trái mở phân tích mới, thư viện (**Ctrl+K**), thư mục kết quả và màu giao diện. Cột giữa lọc tài liệu theo tên hoặc tên miền, chọn một mục để đọc bên phải. Khi cửa sổ hẹp hơn 820 đơn vị, nút thư viện mở danh sách thay cho vùng đọc; chọn một tài liệu để trở lại nội dung.
 - Mặc định giao diện theo Windows; nút màu giao diện cho phép chọn sáng hoặc tối trong phiên hiện tại. Nội dung trích xuất được vẽ bằng các khối văn bản, không được thực thi như HTML hoặc XAML.
 

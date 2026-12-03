@@ -69,8 +69,22 @@
           <StackPanel Orientation="Horizontal" DockPanel.Dock="Right"><Button x:Name="Copy" Content="Sao chép" ToolTip="Sao chép DESIGN.md (Ctrl+Shift+C)" AutomationProperties.Name="Sao chép DESIGN.md" Margin="4,0" Click="CopyClick"/><Button x:Name="Tools" Style="{StaticResource Quiet}" Click="ToolsClick" Content="Tệp và công cụ"/></StackPanel>
           <TextBlock x:Name="DocTitle" VerticalAlignment="Center" Margin="12,0" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/></DockPanel>
       </Border>
-      <DockPanel Grid.Row="1" Margin="14,5"><Button x:Name="Contents" DockPanel.Dock="Left" Style="{StaticResource Quiet}" Click="ContentsClick">Mục lục</Button><TextBlock x:Name="ReaderMessage" Foreground="{DynamicResource Sub}" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/></DockPanel>
+      <DockPanel Grid.Row="1" Margin="14,6">
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" KeyboardNavigation.DirectionalNavigation="Cycle">
+          <RadioButton x:Name="TextTab" GroupName="ReaderView" Style="{StaticResource ReaderTab}" Content="Tài liệu" IsChecked="True" Checked="ReaderTabChanged"/>
+          <RadioButton x:Name="PreviewTab" GroupName="ReaderView" Style="{StaticResource ReaderTab}" Content="Xem trước" Checked="ReaderTabChanged"/>
+        </StackPanel>
+        <Button x:Name="Contents" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Click="ContentsClick">Mục lục</Button>
+        <TextBlock x:Name="ReaderMessage" Foreground="{DynamicResource Sub}" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
+      </DockPanel>
       <FlowDocumentScrollViewer Grid.Row="2" x:Name="DocumentView" AutomationProperties.Name="Nội dung DESIGN.md" IsToolBarVisible="False" VerticalScrollBarVisibility="Auto"/>
+      <Grid Grid.Row="2" x:Name="PreviewPane" Visibility="Collapsed">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
+          <TextBlock x:Name="PreviewStatus" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource Sub}" AutomationProperties.LiveSetting="Polite"/>
+          <Button x:Name="OpenOutside" HorizontalAlignment="Center" Margin="0,12,0,0" Content="Mở trong trình duyệt" Visibility="Collapsed" Click="OpenOutsideClick"/>
+        </StackPanel>
+        <Grid x:Name="PreviewHost"/>
+      </Grid>
     </Grid>
     </Grid></Border>
   </Grid>

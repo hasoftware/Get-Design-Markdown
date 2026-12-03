@@ -63,7 +63,7 @@ gdm get https://stripe.com --open
    [Tải bản exe cho Windows](#tải-bản-exe-cho-windows)).
 4. Dán địa chỉ trang web cần học hỏi (ví dụ `stripe.com`) rồi bấm **Phân tích**. Thường mất
    khoảng một đến vài phút.
-5. Trong bản native, đọc và sao chép DESIGN.md; mở **Tệp và công cụ** để xem ảnh, bản xem trước hoặc thư mục. Trong giao diện web, xem kết quả theo từng tab: **Xem trước** (bảng màu, kiểu chữ, nút, thẻ…), **DESIGN.md** (sao
+5. Trong bản native, chọn **Tài liệu** để đọc `DESIGN.md` hoặc **Xem trước** để xem `preview.html` ngay trong cửa sổ. Chuyển lại **Tài liệu** để đọc tiếp đúng vị trí cũ. **Tệp và công cụ** vẫn cho phép mở bản xem trước trong trình duyệt. Trong giao diện web, xem kết quả theo từng tab: **Xem trước** (bảng màu, kiểu chữ, nút, thẻ…), **DESIGN.md** (sao
    chép hoặc tải về), **Dùng với AI** (cách đưa cho Claude, Cursor, v0…), **Ảnh chụp**, **Tệp**.
 
 Không cần cài Python, không cần API key. Công cụ chỉ mở trang web bạn chọn và lưu kết quả trên
@@ -173,7 +173,7 @@ mã độc (false positive). Khi gặp cảnh báo:
 
 ### Lần chạy đầu tiên
 
-- **Cửa sổ native (icon xanh)** dùng WPF trên .NET Desktop Runtime 10 x64, không cần WebView2, mã nguồn hay Python. Giữ toàn bộ file đã giải nén cạnh nhau.
+- **Cửa sổ native (icon xanh)** dùng WPF trên .NET Desktop Runtime 10 x64, không cần mã nguồn hay Python. Chỉ chế độ **Xem trước** dùng Microsoft Edge WebView2 Runtime; nếu máy thiếu, vẫn đọc được `DESIGN.md` và có thể chọn **Mở trong trình duyệt** để xem HTML. Giữ toàn bộ file đã giải nén cạnh nhau.
 - **Cửa sổ web thay thế** (`Get-Design-Markdown.exe`) dùng Microsoft Edge WebView2, có sẵn trên Windows 10/11 được cập nhật. Nếu
   máy thiếu WebView2, chương trình tự mở giao diện trong trình duyệt mặc định.
 - **Trình duyệt để mở trang cần phân tích**: chương trình tự dùng Microsoft Edge (có sẵn trên
@@ -912,6 +912,11 @@ người duy trì áp dụng riêng, sinh lại fixture nếu cần
 Mọi dependency mới phải có giấy phép tương thích GPLv3 (MIT, BSD, Apache-2.0, LGPL…).
 
 ## Thay đổi
+
+### 0.4.0
+
+- Xem `preview.html` ngay trong cửa sổ Windows, bên cạnh thư viện. Chuyển lại **Tài liệu** để giữ vị trí đang đọc trong `DESIGN.md`.
+- Nếu máy thiếu WebView2 Runtime, vẫn có thể mở HTML trong trình duyệt. Không đổi CLI hay định dạng các tệp kết quả.
 
 ### 0.3.0
 

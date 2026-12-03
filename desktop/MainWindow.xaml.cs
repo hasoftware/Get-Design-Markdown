@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     string? job, site;
     JsonArray history = new();
     JsonNode? result;
+    HtmlPreview? preview;
     MarkdownReader? document;
     string markdown = "";
     bool busy, syncingList, compactLibrary;
@@ -130,11 +131,45 @@ public partial class MainWindow : Window
         var data = await service.Request("results/" + Uri.EscapeDataString(id), Token);
         if (request != navigation) return;
         var text = (string?)data["design"]?["markdown"] ?? throw new InvalidOperationException("Lượt phân tích này chưa có DESIGN.md.");
+        ClosePreview(); TextTab.IsChecked = true;
         site = id; result = data; markdown = text; document = new MarkdownReader(text); DocumentView.Document = document.Document;
         DocTitle.Text = id; Title = $"{id} — DESIGN.md"; ReaderMessage.Text = data["warnings"] is JsonArray w && w.Count > 0 ? $"Có {w.Count} ghi chú trong Tệp và công cụ." : "";
         Home.Visibility = Visibility.Collapsed; Reader.Visibility = Visibility.Visible; compactLibrary = false; ArrangeWorkspace(); DrawHistory(); DocumentView.Focus();
     }
-    void BackClick(object sender, RoutedEventArgs e) { navigation++; site = null; compactLibrary = false; Reader.Visibility = Visibility.Collapsed; Home.Visibility = Visibility.Visible; Title = "Get Design Markdown"; ArrangeWorkspace(); DrawHistory(); Address.Focus(); Address.SelectAll(); }
+    void ClosePreview()
+    {
+        var old = preview; preview = null;
+        PreviewHost.Children.Clear(); old?.Dispose();
+    }
+    async void ReaderTabChanged(object sender, RoutedEventArgs e)
+    {
+        if (PreviewPane == null) return;
+        bool show = PreviewTab.IsChecked == true;
+        DocumentView.Visibility = Contents.Visibility = Visible(!show);
+        PreviewPane.Visibility = Visible(show);
+        if (!show || preview != null || site == null) return;
+        string? path = (string?)result?["preview_url"];
+        PreviewStatus.Text = path == null ? "Lượt phân tích này chưa có preview.html." : "Đang mở bản xem trước…";
+        OpenOutside.Visibility = Visibility.Collapsed;
+        if (path == null) return;
+        int request = navigation;
+        HtmlPreview? active = null;
+        void Fail(string message) {
+            if (request != navigation || preview != active || lifetime.IsCancellationRequested) return;
+            ClosePreview(); PreviewStatus.Text = message; OpenOutside.Visibility = Visibility.Visible;
+        }
+        try {
+            active = preview = new HtmlPreview(service.PreviewUri(site, path));
+            active.Ready += () => { if (preview == active) PreviewStatus.Text = ""; };
+            active.Failed += message => Dispatcher.BeginInvoke(() => Fail(message));
+            PreviewHost.Children.Add(active.View);
+            await active.Load();
+        } catch (Exception) {
+            Fail("Không mở được trình xem HTML. Hãy kiểm tra Microsoft Edge WebView2 Runtime hoặc mở trong trình duyệt.");
+        }
+    }
+    async void OpenOutsideClick(object sender, RoutedEventArgs e) => await Guard(() => { service.OpenFile((string?)result?["preview_url"]); return Task.CompletedTask; });
+    void BackClick(object sender, RoutedEventArgs e) { navigation++; ClosePreview(); TextTab.IsChecked = true; site = null; compactLibrary = false; Reader.Visibility = Visibility.Collapsed; Home.Visibility = Visibility.Visible; Title = "Get Design Markdown"; ArrangeWorkspace(); DrawHistory(); Address.Focus(); Address.SelectAll(); }
     void CopyClick(object sender, RoutedEventArgs e) { try { Clipboard.SetText(markdown); ReaderMessage.Text = "Đã sao chép DESIGN.md."; } catch (System.Runtime.InteropServices.ExternalException) { ReaderMessage.Text = "Clipboard đang bận. Hãy thử lại."; } }
     static ContextMenu Menu(Button b) => new() { PlacementTarget = b, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
     static MenuItem Item(string name, Action action) { var i = new MenuItem { Header = name.Replace("_", "__") }; i.Click += (_,_) => action(); return i; }
@@ -149,7 +184,7 @@ public partial class MainWindow : Window
         if (result == null || site == null) return;
         var menu = Menu(Tools); string id = site;
         void File(ItemCollection items, string title, string? path) { if (path != null) items.Add(Item(title, async () => await Guard(() => { service.OpenFile(path); return Task.CompletedTask; }))); }
-        File(menu.Items, "Mở bản xem trước", (string?)result["preview_url"]);
+        File(menu.Items, "Mở bản xem trước trong trình duyệt", (string?)result["preview_url"]);
         var shots = new MenuItem { Header = "Ảnh chụp" }; foreach (var s in result["screenshots"]!.AsArray()) File(shots.Items, (string?)s?["path"] ?? "Ảnh", (string?)s?["url"]); if (shots.Items.Count > 0) menu.Items.Add(shots);
         menu.Items.Add(Item("Mở thư mục tệp kết quả", async () => await Guard(async () => { await service.Request("open-folder", Token, new { site = id }); })));
         menu.Items.Add(Item("Dùng với AI", () => ShowText("Dùng với AI", "Sao chép DESIGN.md hoặc đính kèm tệp này cho trợ lý AI, rồi mô tả giao diện bạn muốn dựng. Chỉ tham khảo phong cách; không sao chép logo hay tài sản của trang nguồn.")));
@@ -164,5 +199,5 @@ public partial class MainWindow : Window
         else if (Reader.IsVisible && Keyboard.Modifiers == ModifierKeys.Alt && e.SystemKey == Key.Left) { e.Handled = true; BackClick(sender,e); }
         else if (!busy && e.Key == Key.L && Keyboard.Modifiers == ModifierKeys.Control) { e.Handled = true; BackClick(sender,e); }
     }
-    void ClosedWindow(object? sender, EventArgs e) { lifetime.Cancel(); service.Dispose(); }
+    void ClosedWindow(object? sender, EventArgs e) { lifetime.Cancel(); ClosePreview(); service.Dispose(); }
 }

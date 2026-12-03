@@ -498,7 +498,8 @@ def native_notices(sources: Sequence[str], *, python_license: Path | None = None
                 version=_dll_version(sources, "Microsoft.Web.WebView2.Core.dll") or "1.0",
                 license="BSD-3-Clause",
                 url="https://www.nuget.org/packages/Microsoft.Web.WebView2",
-                covers=", ".join(webview2) + " (đi kèm pywebview)",
+                covers=", ".join(webview2)
+                + " (pywebview); Microsoft.Web.WebView2.Wpf.dll và SDK đi kèm cửa sổ native",
                 texts=(
                     ("LICENSE.txt", _standard_text("WebView2-SDK-LICENSE.txt")),
                     ("NOTICE.txt", _standard_text("WebView2-SDK-NOTICE.txt")),

@@ -27,8 +27,9 @@ Trình duyệt
   Google Chrome, không cần cài thêm gì.
 - Nếu máy không có cả hai, bấm nút "Tải Chromium" trong giao diện web, một lần:
   tải về khoảng 125 MB, chiếm khoảng 300 MB trên ổ đĩa.
-- Chỉ cửa sổ giao diện web dùng Microsoft Edge WebView2 Runtime (có sẵn trên Windows 11). Nếu máy
-  thiếu, giao diện tự mở trong trình duyệt; tải WebView2 tại
+- Cửa sổ web và chế độ "Xem trước" của bản native dùng Microsoft Edge WebView2 Runtime.
+  Nếu thiếu Runtime, bản native vẫn đọc được DESIGN.md; chọn "Mở trong trình duyệt" để xem HTML.
+  Cửa sổ web tự chuyển sang trình duyệt. Tải WebView2 tại
   https://go.microsoft.com/fwlink/p/?LinkId=2124703
 
 

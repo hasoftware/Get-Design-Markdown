@@ -57,15 +57,24 @@ internal sealed class LocalService : IDisposable
         return result ?? throw new InvalidDataException("Không nhận được dữ liệu từ bộ phân tích.");
     }
 
-    public void OpenFile(string? path)
+    Uri FileUri(string? path)
     {
         if (path == null || !path.StartsWith("/files/", StringComparison.Ordinal) || client.BaseAddress == null)
             throw new InvalidDataException("Đường dẫn tệp không hợp lệ.");
         var url = new Uri(client.BaseAddress, path);
         if (!client.BaseAddress.IsBaseOf(url) || !url.AbsolutePath.StartsWith("/files/", StringComparison.Ordinal))
             throw new InvalidDataException("Tệp không thuộc phiên làm việc này.");
-        Process.Start(new ProcessStartInfo(url.AbsoluteUri) { UseShellExecute = true });
+        return url;
     }
+
+    public Uri PreviewUri(string site, string path)
+    {
+        if (path != $"/files/{Uri.EscapeDataString(site)}/preview.html" || site.IndexOfAny(['/', '\\']) >= 0 || site is "." or "..")
+            throw new InvalidDataException("Bản xem trước không thuộc tài liệu đang chọn.");
+        return FileUri(path);
+    }
+
+    public void OpenFile(string? path) => Process.Start(new ProcessStartInfo(FileUri(path).AbsoluteUri) { UseShellExecute = true });
 
     public void Dispose()
     {

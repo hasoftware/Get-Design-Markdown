@@ -11,4 +11,8 @@
     <ApplicationIcon>design-folio.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Same BSD-3-Clause SDK version used by the packaged web UI. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3856.49" />
+  </ItemGroup>
 </Project>
